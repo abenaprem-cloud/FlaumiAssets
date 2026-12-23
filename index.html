@@ -4078,11 +4078,22 @@ function orbitRender(paths){
  }
  orbitMark(orbitCurrent);
 }
-orbitRender(["Funke.glb","SM_Funke.fbx"]);
+const knownModels=["Funke.glb","SM_Funke.fbx","Orbit.glb","SM_Orbit.fbx"];
+orbitRender(knownModels);
 orbitList.firstChild.click();
-fetch("./models.json").then(r=>r.json()).then(paths=>{
- if(paths.includes("Funke.glb"))orbitRender(paths);
-}).catch(()=>{Oe("catalogError").hidden=false});
+async function refreshCatalog(){
+ try{
+  const response=await fetch("./models.json?t="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw Error();
+  const paths=await response.json();
+  if(!Array.isArray(paths)||!paths.includes("Funke.glb"))throw Error();
+  orbitRender([...new Set([...knownModels,...paths])]);
+  Oe("catalogError").hidden=true;
+ }catch{Oe("catalogError").hidden=false}
+}
+refreshCatalog();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshCatalog()});
+window.addEventListener("pageshow",e=>{if(e.persisted)refreshCatalog()});
 requestAnimationFrame(Fd);})();
 /*! Bundled license information:
 

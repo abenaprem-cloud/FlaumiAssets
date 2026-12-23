@@ -1,0 +1,4 @@
+---
+layout: null
+---
+[{% for asset in site.static_files %}{% assign ext = asset.extname | downcase %}{% if ext == ".glb" or ext == ".fbx" %}{{ asset.path | remove_first: "/" | jsonify }},{% endif %}{% endfor %}""]

@@ -4031,12 +4031,13 @@ let studioRequest=0, studioCurrent="";
 const studioList=Oe("models"), studioLinks=Oe("downloads");
 // animals are named Biome_Number_Name, the number is the rarity
 const studioBiomes=[["Wiese","Wiese"],["Wueste","Wüste"],["Dschungel","Dschungel"],["Eiswelt","Eiswelt"],["Pilzwald","Pilzwald"],["Unterwasser","Unterwasser"],["Vulkan","Vulkan"]];
-const studioRarity=["Common","Uncommon","Rare","Epic","Legendary","Mythic","Secret","Divine"];
+const studioRarity={C:"Common",U:"Uncommon",R:"Rare",E:"Epic",L:"Legendary",M:"Mythic",S:"Secret",D:"Divine"};
+const studioRarities={Wiese:"CCCCUUUR",Wueste:"CCCUUURR",Dschungel:"CCUUURRE",Eiswelt:"CUUURRRE",Pilzwald:"CUURRREE",Unterwasser:"UURRREEL",Vulkan:"URRREELM"};
 const studioBiome=name=>studioBiomes.find(b=>name.startsWith(b[0]+"_"));
 function studioCatalog(paths){
  const map=new Map();
  for(const path of paths){
-  const match=path.match(/^(.*\/)?(?:SM_)?([^/]+)\.(glb|fbx)$/i);
+  const match=path.match(/^(.*\/)?(?:S[MK]_)?([^/]+)\.(glb|fbx)$/i);
   if(!match) continue;
   const [,dir="",name,ext]=match,key=(dir+name).toLowerCase();
   if(!map.has(key)) map.set(key,{name,key});
@@ -4048,7 +4049,7 @@ function studioCatalog(paths){
 // "Fence_Pen_2_White" -> "Fence Pen White (Stufe 2)"
 function studioLabel(name){
  const m=name.match(/^(.+)_(\d+)_(.+)$/);
- if(m&&studioBiome(name))return m[3].replaceAll("_"," ")+" ("+(studioRarity[m[2]-1]||m[2])+")";
+ if(m&&studioBiome(name))return m[3].replaceAll("_"," ")+" ("+(studioRarity[studioRarities[studioBiome(name)[0]]?.[m[2]-1]]||m[2])+")";
  return m?(m[1]+" "+m[3]).replaceAll("_"," ")+" (Stufe\u00a0"+m[2]+")":name.replaceAll("_"," ");
 }
 function studioMark(key){

@@ -4060,7 +4060,7 @@ function studioMark(key){
   button.setAttribute("aria-pressed",String(active));
   if(active) for(const format of ["glb","fbx"]) if(model[format]){
    const link=document.createElement("a");
-   link.download="";link.href=model[format];link.textContent="↓ "+format.toUpperCase();
+   link.download="";link.href=model[format]+"?v="+Date.now();link.textContent="↓ "+format.toUpperCase();
    studioLinks.append(link);
   }
  }
@@ -4073,7 +4073,7 @@ async function studioLoad(model,file){
   let data;
   if(file)data=await file.arrayBuffer();
   else{
-   const response=await fetch(model.glb||model.fbx);
+   const response=await fetch(model.glb||model.fbx,{cache:"no-cache"});
    if(!response.ok)throw Error();
    data=await response.arrayBuffer();
   }

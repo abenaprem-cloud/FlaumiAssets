@@ -4030,9 +4030,9 @@ void main() {
 let studioRequest=0, studioCurrent="";
 const studioList=Oe("models"), studioLinks=Oe("downloads");
 // animals are named Biome_Number_Name, the number is the rarity
-const studioBiomes=[["Wiese","Wiese"],["Wueste","Wüste"],["Dschungel","Dschungel"],["Eiswelt","Eiswelt"],["Pilzwald","Pilzwald"],["Unterwasser","Unterwasser"],["Vulkan","Vulkan"]];
+const studioBiomes=[["Wiese","Wiese"],["Wueste","Wüste"],["Dschungel","Dschungel"],["Eiswelt","Eiswelt"],["Pilzwald","Pilzwald"],["Unterwasser","Unterwasser"],["Vulkan","Vulkan"],["Herbstwald","Herbstwald"],["Kirschbluetenwald","Kirschblütenwald"],["Sumpf","Sumpf"],["Savanne","Savanne"],["Urzeitwelt","Urzeitwelt"],["Kristallhoehle","Kristallhöhle"],["Himmelswelt","Himmelswelt"]];
 const studioRarity={C:"Common",U:"Uncommon",R:"Rare",E:"Epic",L:"Legendary",M:"Mythic",S:"Secret",D:"Divine"};
-const studioRarities={Wiese:"CCCCUUUR",Wueste:"CCCUUURR",Dschungel:"CCUUURRE",Eiswelt:"CUUURRRE",Pilzwald:"CUURRREE",Unterwasser:"UURRREEL",Vulkan:"URRREELM"};
+const studioRarities={Wiese:"CCCCUUUR",Wueste:"CCCUUURR",Dschungel:"CCUUURRE",Eiswelt:"CUUURRRE",Pilzwald:"CUURRREE",Unterwasser:"UURRREEL",Vulkan:"URRREELM",Herbstwald:"RRREEELM",Kirschbluetenwald:"RRREELLM",Sumpf:"RREEELLM",Savanne:"RREELLMM",Urzeitwelt:"REEELLMM",Kristallhoehle:"REELLMMS",Himmelswelt:"EELLMMSD"};
 const studioBiome=name=>studioBiomes.find(b=>name.startsWith(b[0]+"_"));
 function studioCatalog(paths){
  const map=new Map();
